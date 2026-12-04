@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paul Florindo, carnet de compétences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work : carnet de compétences lu par des enseignants et des recruteurs, sobre et précis
+   IDEA   la feuille de route d'une équipe de course : un parcours en étapes jusqu'à la ligne d'arrivée (l'alternance)
+   PICTURE le tracé du parcours 2023-2027, étapes posées sur une route qui continue après l'alternance
+   COLOUR fond gris foncé, texte blanc, bleu foncé pour les intitulés, bleu clair pour les dates et ce qui compte
+   TYPE   Titillium Web (lettrage du sport auto) + Inter
+   LAYOUT bandeau sombre pleine largeur avec nom et tracé dessous ; sections en colonnes ; tout s'empile sous 600px */
+:root{color-scheme:dark;--bg:#212428;--pan:#2a2e33;--hero:#181a1d;--ink:#ffffff;--mut:#dde1e5;--ln:#3b4047;--blu:#0202ac;--acc:#09f7ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Titillium Web",Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
+h3{font-size:24px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--blu)}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mut);max-width:68ch;margin-bottom:24px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+nav .in{display:flex;gap:4px 18px;align-items:center;padding:0 max(5vw,16px);overflow-x:auto;white-space:nowrap}
+nav b{font-family:"Titillium Web",sans-serif;font-size:18px;margin-right:auto;padding:14px 0}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:14px 2px;border-bottom:3px solid transparent;transition:color .15s}
+nav a:hover,nav a:focus-visible{color:var(--acc);border-color:var(--acc);outline:none}
+@media(max-width:700px){nav b{display:none}}
+</style>
+<nav><div class="in"><b>Paul Florindo</b><a href="#qui">Qui je suis</a><a href="#experiences">Expériences</a><a href="#competences">Compétences</a><a href="#metier">Métier visé</a><a href="#engagements">Engagements</a><a href="#cv">CV</a></div></nav>
+
+<style>
+.hero{background:var(--hero);color:#f2f4f6}
+.hero h1{font-size:clamp(48px,8vw,88px);color:#fff}
+.hero .sub{font-family:"Titillium Web",sans-serif;font-size:clamp(20px,2.4vw,26px);color:#fff;margin:10px 0 18px}
+.hero p{color:#fff;font-size:17px}
+.htop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:15px;margin:0}
+.facts dt{color:var(--blu);font-weight:600}.facts dd{margin:0;color:#fff}
+.fig{position:relative;height:300px;margin-top:28px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#track text{font-family:Inter,sans-serif;paint-order:stroke;stroke:var(--hero);stroke-width:4px}
+.road{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 2.2s ease-out .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(max-width:800px){.htop{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero" id="qui-top">
+ <div class="in">
+  <div class="htop">
+   <div>
+    <h1>Paul Florindo</h1>
+    <div class="sub">Carnet de compétences · élève ingénieur informatique, ESAIP Angers (ING4)</div>
+    <p>Je construis mon parcours vers l'analyse de données, le data engineering et l'intelligence artificielle, idéalement dans le secteur automobile. Je recherche une alternance (contrat de professionnalisation) à partir de septembre 2027.</p>
+   </div>
+   <dl class="facts">
+    <dt>Formation</dt><dd>Cycle ingénieur informatique, ESAIP (2023-2028)</dd>
+    <dt>International</dt><dd>Erasmus à VILNIUS TECH (2026), échange Erasmus à Málaga prévu en 2027</dd>
+    <dt>Langues</dt><dd>Français, anglais (TOEIC 820), espagnol (B1)</dd>
+    <dt>Contact</dt><dd>pflorindo.ing2028@esaip.org</dd>
+   </dl>
+  </div>
+  <div class="fig" id="trackbox"><svg id="track" role="img" aria-label="Mon parcours de 2023 à 2027, du bac à l'alternance"></svg></div>
+ </div>
+</header>
+
+<style>
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px}
+.cols3 h3{font-size:21px;margin-bottom:8px}
+#qui h3,#metier h3{color:var(--acc)}
+.cols3 p{font-size:16px}
+.forma{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-top:2px solid var(--ink)}
+.forma div{padding:16px 20px 8px 0}
+.forma h3{font-size:19px;margin-bottom:6px}
+.forma p,.forma li{font-size:15px;color:var(--mut)}
+.forma ul{margin:0;padding-left:18px}
+@media(max-width:800px){.cols3,.forma{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="qui"><div class="in">
+ <h2>Qui je suis</h2>
+ <p class="lead">Originaire de Tours, j'ai 21 ans et je suis en 4<sup>e</sup> année du cycle ingénieur informatique à l'ESAIP d'Angers. Mon parcours mélange des projets techniques, deux séjours Erasmus et plusieurs années dans l'animation : c'est ce mélange qui fait ma façon de travailler.</p>
+ <div class="cols3">
+  <div><h3>Ce qui me motive</h3><p>Comprendre comment les choses fonctionnent plutôt que d'appliquer une solution toute faite. La donnée m'attire parce qu'elle permet de vérifier une intuition par des chiffres et de justifier une décision. Passionné de MotoGP, de F1 et d'automobile, je vois dans ce secteur un terrain idéal : télémétrie, véhicules connectés, maintenance prédictive.</p></div>
+  <div><h3>Ma façon de travailler</h3><p>J'aime comparer des options de façon chiffrée avant de choisir, et rendre un travail structuré et complet quand il y a un enjeu. L'animation m'a appris à travailler en équipe, à prendre la parole devant un groupe et à m'adapter vite à un public, un pays ou un imprévu.</p></div>
+  <div><h3>Hors des cours</h3><p>Football amateur, karting, supporter des Ducs d'Angers, esport et jeux compétitifs. Je donne mon sang à l'EFS et j'ai participé à Ride &amp; Beach : 330 km à vélo pour nettoyer des plages en Bretagne. Mes valeurs : l'engagement et l'esprit d'équipe.</p></div>
+ </div>
+ <div class="forma">
+  <div><h3>ESAIP Angers, 2023-2028</h3><p>Prépa intégrée (2023-2025) puis cycle ingénieur informatique. Bases de données, développement mobile et web, programmation orientée objet, machine learning (S7).</p></div>
+  <div><h3>VILNIUS TECH, printemps 2026</h3><ul><li>Programmation orientée objet, bases de données</li><li>Machine learning, IA dans les jeux</li><li>Ethical hacking, tests logiciels, virtualisation</li></ul></div>
+  <div><h3>Avant et à venir</h3><p>Bac général 2023 (spécialités mathématiques et informatique), lycée Notre-Dame La Riche. BAFA (2023-2024). Permis B. Échange Erasmus à Málaga le temps d'un semestre, en 2027.</p></div>
+ </div>
+</div></section>
+
+<style>
+.exps{background:var(--pan)}
+.exp{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:clamp(20px,3vw,36px);margin-top:28px}
+.ehead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;align-items:baseline;border-bottom:1px solid var(--ln);padding-bottom:14px;margin-bottom:18px}
+.ehead h3{font-size:clamp(24px,3vw,32px)}
+.ehead .when{font-weight:600;color:var(--acc);white-space:nowrap}
+.meta{font-size:15px;color:var(--mut);margin:-6px 0 18px}
+.egrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 40px}
+.exp h4{font-size:16px;font-weight:600;margin:18px 0 8px}
+.exp h4:first-child{margin-top:0}
+.exp ul{margin:0;padding-left:18px}
+.exp li{margin-bottom:6px}
+.exp li b{font-weight:600}
+.skills{display:grid;gap:10px}
+.sk{border-left:3px solid var(--blu);padding:2px 0 2px 12px}
+.sk span{display:block;font-size:13px;font-weight:600;color:var(--blu);margin-bottom:2px}
+.link{background:var(--pan);border-radius:8px;padding:14px 16px;margin-top:18px}
+.link b{color:var(--acc)}
+@media(max-width:860px){.egrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band exps" id="experiences"><div class="in">
+ <h2>Trois expériences analysées</h2>
+ <p class="lead">J'ai choisi un projet réalisé en cours, au plus près du métier que je vise, mon expérience d'animateur à Tenerife et mon stage de première année. Pour chacune : le contexte, ce que j'ai fait, ce qui a été difficile, et les compétences que j'en retire, classées en savoirs, savoir-faire et savoir-être.</p>
+
+ <style>
+ .dots{margin-top:6px}
+ .drow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+ .dtrack{position:relative;height:14px;border-bottom:1px solid var(--ln)}
+ .dtrack i{position:absolute;top:2px;width:12px;height:12px;border-radius:50%;background:var(--blu);transform:translateX(-50%)}
+ .drow.win .dtrack i{background:var(--acc);width:16px;height:16px;top:0}
+ .drow.win{font-weight:600}
+ .goal{position:absolute;top:-6px;bottom:-4px;border-left:2px dashed var(--acc)}
+ .dval{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-left:calc(9.5em + 10px);margin-right:calc(3.2em + 10px)}
+ .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:12px;margin:16px 0 4px}
+ .kpis div{border-top:3px solid var(--acc);padding-top:6px}
+ .kpis b{font-family:"Titillium Web",sans-serif;font-size:30px;display:block;line-height:1.1}
+ .kpis span{font-size:13px;color:var(--mut)}
+ @media(max-width:520px){.drow{grid-template-columns:7em minmax(0,1fr) 3em;font-size:13px}.scale{margin-left:calc(7em + 10px);margin-right:calc(3em + 10px)}}
+ </style>
+ <article class="exp" id="exp-ml">
+  <div class="ehead"><h3>Dépistage du cancer du sein par machine learning</h3><span class="when">Octobre 2026</span></div>
+  <p class="meta">Projet de machine learning, ESAIP ING4 (S7) · groupe 4 : Daniel Totov, Arthur Chabot et moi · Python, scikit-learn, Google Colab</p>
+  <div class="egrid">
+   <div>
+    <h4>Contexte et objectif</h4>
+    <p>À partir du jeu de données Breast Cancer Wisconsin (569 tumeurs décrites par 30 mesures issues d'images de biopsie, dont 37,3 % malignes), nous devions construire un modèle capable de signaler les tumeurs malignes. L'exigence médicale était claire : un <b>rappel d'au moins 0,97</b>, c'est-à-dire rater le moins de cancers possible.</p>
+    <h4>Démarche</h4>
+    <ul>
+     <li><b>Exploration et préparation :</b> vérification des valeurs manquantes et des doublons, repérage des variables quasi identiques (rayon et périmètre corrélés à 0,998), standardisation dans un pipeline après un découpage stratifié, pour éviter toute fuite de données.</li>
+     <li><b>Comparaison de six modèles :</b> une baseline, la régression logistique, les k plus proches voisins, un arbre de décision, une forêt aléatoire et du gradient boosting, évalués en validation croisée à 5 plis sur l'AUC, le rappel et l'accuracy.</li>
+     <li><b>Choix argumenté :</b> la régression logistique (C = 1, confirmé par GridSearch) obtient la meilleure AUC (0,996), reste lisible et fournit des probabilités pour régler le seuil.</li>
+     <li><b>Réglage du seuil :</b> au seuil par défaut de 0,5, le rappel n'est que de 0,953. En l'abaissant à 0,20, il passe à 0,982, au prix de quelques fausses alertes, bien moins graves qu'un cancer manqué.</li>
+     <li><b>Évaluation finale et interprétation :</b> test sur des données jamais vues, importance des variables par permutation et discussion des limites du modèle.</li>
+    </ul>
+    <h4>Difficulté rencontrée</h4>
+    <p>La meilleure accuracy ne suffisait pas : un modèle peut atteindre 62,6 % d'accuracy en prédisant toujours « bénigne », tout en ratant tous les cancers. Nous avons dû choisir la bonne métrique pour le problème, puis accepter un compromis entre rappel et précision, et le justifier.</p>
+   </div>
+   <div>
+    <h4>Rappel en validation croisée (objectif ≥ 0,97)</h4>
+    <div class="dots" id="dots"></div>
+    <div class="scale"><span>0,85</span><span>0,90</span><span>0,95</span><span>1</span></div>
+    <div class="kpis">
+     <div><b>41 / 42</b><span>cancers détectés sur le jeu de test</span></div>
+     <div><b>0,976</b><span>rappel en test, objectif tenu</span></div>
+     <div><b>4 / 72</b><span>fausses alertes sur les tumeurs bénignes</span></div>
+    </div>
+    <h4>Compétences mobilisées</h4>
+    <div class="skills">
+     <div class="sk"><span>Savoirs</span>Apprentissage supervisé, métriques de classification (rappel, précision, AUC), validation croisée, sur-apprentissage et fuite de données</div>
+     <div class="sk"><span>Savoir-faire</span>Python et scikit-learn (pipelines, GridSearchCV), préparation des données, comparaison chiffrée de modèles, réglage d'un seuil de décision, notebook commenté</div>
+     <div class="sk"><span>Savoir-être</span>Travail en équipe de trois, rigueur, esprit critique sur ses propres résultats, conscience de l'enjeu humain d'un modèle médical</div>
+    </div>
+   </div>
+  </div>
+  <div class="link"><b>Ce que j'en retiens pour mon projet :</b> c'est le travail le plus proche du métier que je vise. J'ai appris qu'un bon modèle se juge sur la métrique qui compte pour le métier, pas sur le score le plus flatteur, et qu'un modèle doit rester un outil d'aide à la décision, avec ses limites expliquées. La même logique s'applique à l'automobile, par exemple pour détecter une panne avant qu'elle ne survienne.</div>
+ </article>
+
+ <article class="exp" id="exp-tenerife">
+  <div class="ehead"><h3>Animateur au Club Jumbo de Tenerife</h3><span class="when">1<sup>er</sup> juillet – 31 août 2026</span></div>
+  <p class="meta">Job d'été · Hôtel Catalonia Punta del Rey (Tenerife, îles Canaries) · recruté par TravelAnim pour les Clubs Jumbo de Fram · animateur polyvalent et mini club</p>
+  <div class="egrid">
+   <div>
+    <h4>Contexte</h4>
+    <p>Pendant deux mois, j'ai fait partie de l'équipe d'animation d'un club de vacances installé dans un hôtel espagnol. J'étais encadré par Matis Desmules et par la cheffe de centre Kimberley Ciesla.</p>
+    <h4>Missions</h4>
+    <ul>
+     <li><b>Animation polyvalente :</b> préparation et animation d'activités pour les vacanciers, en journée comme en soirée (jeux, activités sportives, spectacles).</li>
+     <li><b>Mini club :</b> accueil et encadrement des enfants, avec la responsabilité de leur sécurité et un programme adapté à leur âge.</li>
+     <li><b>Accueil des clients :</b> présentation du programme, écoute des demandes et lien entre les vacanciers, l'équipe et le personnel de l'hôtel.</li>
+     <li><b>Travail en équipe :</b> réunions de planning, répartition des rôles et remplacement au pied levé quand il le fallait.</li>
+    </ul>
+    <h4>Difficulté rencontrée</h4>
+    <p>Le rythme de la saison, avec des journées longues, la chaleur et la nécessité de rester disponible et souriant du matin au soir, tout en s'adaptant à des publics très différents et en gérant parfois des conflits entre vacanciers.</p>
+   </div>
+   <div>
+    <h4>Compétences mobilisées</h4>
+    <div class="skills">
+     <div class="sk"><span>Savoirs</span>Fonctionnement d'un club de vacances et d'une équipe d'animation, règles de sécurité de l'accueil d'enfants (acquises avec le BAFA)</div>
+     <div class="sk"><span>Savoir-faire</span>Préparer et animer une activité, prendre la parole devant un groupe, organiser un planning, communiquer en espagnol et en anglais</div>
+     <div class="sk"><span>Savoir-être</span>Adaptabilité, sens des responsabilités, gestion du stress et de la fatigue, esprit d'équipe, aisance relationnelle</div>
+    </div>
+    <div class="link"><b>Ce que j'en retiens pour mon projet :</b> cette expérience n'est pas technique, mais il m'a donné ce que les recruteurs data demandent aussi : travailler en équipe, tenir des horaires et des engagements, expliquer clairement à des personnes qui ne parlent pas mon langage. Un ingénieur data passe beaucoup de temps à comprendre le besoin des équipes métier et à leur restituer des résultats : c'est exactement ce que je faisais chaque jour avec les vacanciers.</div>
+   </div>
+  </div>
+ </article>
+
+ <article class="exp" id="exp-tours">
+  <div class="ehead"><h3>Stage de 1<sup>re</sup> année chez Tours Déménagements</h3><span class="when">29 janvier – 23 février 2024</span></div>
+  <p class="meta">Stage de découverte de l'entreprise · Tours Déménagements (Indre-et-Loire) · maître de stage : Steven Jaunay · tutrice ESAIP : Da Cam Pham</p>
+  <div class="egrid">
+   <div>
+    <h4>Contexte</h4>
+    <p>Pour mon premier stage, j'ai rejoint une entreprise de déménagement afin de découvrir le fonctionnement d'une PME de l'intérieur, du terrain jusqu'à l'organisation des chantiers.</p>
+    <h4>Missions</h4>
+    <ul>
+     <li><b>Déménagements :</b> préparation, emballage, chargement et déchargement des biens des clients.</li>
+     <li><b>Transport de meubles :</b> manutention et calage dans les camions pour éviter toute casse.</li>
+     <li><b>Inventaire :</b> recensement des biens au départ et à l'arrivée, pour garantir que rien n'est perdu.</li>
+     <li><b>Sécurité des biens :</b> protection du mobilier pendant le transport et respect des consignes de sécurité.</li>
+    </ul>
+    <h4>Difficulté rencontrée</h4>
+    <p>L'effort physique et la nécessité de travailler vite sans abîmer les biens des clients, dans un métier que je découvrais.</p>
+   </div>
+   <div>
+    <h4>Compétences mobilisées</h4>
+    <div class="skills">
+     <div class="sk"><span>Savoirs</span>Organisation d'une PME de services, logistique d'un chantier, règles de sécurité et de manutention</div>
+     <div class="sk"><span>Savoir-faire</span>Tenir un inventaire fiable, organiser un chargement, respecter un planning d'intervention</div>
+     <div class="sk"><span>Savoir-être</span>Ponctualité, rigueur, sens du service client, travail en équipe, endurance</div>
+    </div>
+    <div class="link"><b>Ce que j'en retiens pour mon projet :</b> l'inventaire m'a fait toucher du doigt un enjeu central de la donnée : une information n'a de valeur que si elle est fiable et tracée de bout en bout. Ce stage m'a aussi montré la réalité du terrain, que l'on doit garder en tête quand on conçoit des outils pour des équipes opérationnelles.</div>
+   </div>
+  </div>
+ </article>
+</div></section>
+
+<style>
+.mx{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.mx th,.mx td{padding:9px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:middle}
+.mx thead th{font-size:14px;font-weight:600;border-bottom:0;position:sticky;top:var(--navh,52px);z-index:2;background:var(--bg);box-shadow:inset 0 -2px 0 var(--ink)}
+.mx .grp td{font-family:"Titillium Web",sans-serif;font-size:18px;font-weight:700;padding-top:18px;border-bottom:1px solid var(--ink)}
+.lv{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:13px}
+.lv i{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid #fff}
+.lv i.on{background:#fff}
+.lv.l2 i{border-color:var(--blu)}.lv.l2 i.on{background:var(--blu)}.lv.l2{color:var(--blu)}
+.lv.l3 i{border-color:var(--acc)}.lv.l3 i.on{background:var(--acc)}.lv.l3{color:var(--acc)}
+@media(max-width:900px){.mx .lv em{display:none}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--mut);margin:12px 0}
+.bilan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:32px}
+.bilan h3{font-size:22px;margin-bottom:8px}
+.bilan ul{margin:0;padding-left:18px}.bilan li{margin-bottom:8px}
+@media(max-width:760px){.bilan{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="competences"><div class="in">
+ <h2>Synthèse des compétences développées</h2>
+ <p class="lead">Ce tableau croise mes compétences avec les expériences où je les ai mises en œuvre. Le niveau est une auto-évaluation : mobilisée (je m'en suis servi), développée (j'ai progressé), acquise (je la maîtrise et peux la réutiliser seul).</p>
+ <div class="legend"><span class="lv l1"><i class="on"></i><i></i><i></i> Mobilisée</span><span class="lv l2"><i class="on"></i><i class="on"></i><i></i> Développée</span><span class="lv l3"><i class="on"></i><i class="on"></i><i class="on"></i> Acquise</span></div>
+ <table class="mx stack" id="mx"><thead><tr><th>Compétence</th><th>Projet ML</th><th>Tenerife</th><th>Tours Démén.</th><th>Autres projets et Erasmus</th></tr></thead><tbody></tbody></table>
+ <div class="bilan">
+  <div><h3>Mes points forts</h3><ul>
+   <li><b>Travail en équipe :</b> présent dans toutes mes expériences, en projet comme sur le terrain.</li>
+   <li><b>Adaptabilité :</b> deux pays, deux langues de travail et des publics très différents en un an.</li>
+   <li><b>Décider avec des chiffres :</b> comparer des solutions de façon mesurée et justifier un choix, comme le seuil du modèle de dépistage.</li>
+   <li><b>Communication orale :</b> l'animation m'a rendu à l'aise devant un groupe.</li>
+  </ul></div>
+  <div><h3>Mes axes de progrès</h3><ul>
+   <li><b>Outils data à grande échelle :</b> je n'ai pas encore travaillé avec Spark, Hadoop, Kafka ou le cloud.</li>
+   <li><b>Maîtrise de pandas et NumPy :</b> je les utilise en projet mais je veux les maîtriser seul, sans support.</li>
+   <li><b>Mise en production :</b> passer d'un modèle dans un notebook à un modèle déployé et suivi.</li>
+   <li><b>Visibilité :</b> étoffer mes profils GitHub et LinkedIn avec mes projets.</li>
+  </ul></div>
+ </div>
+</div></section>
+
+<style>
+.met{background:var(--pan)}
+.mtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
+.mtop h3{font-size:22px;margin-bottom:8px}
+.gap{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px;background:var(--bg)}
+.gap th,.gap td{padding:10px 12px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+.gap thead th{font-size:14px;border-bottom:2px solid var(--ink)}
+.st{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.st.ok{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
+.st.mid{background:color-mix(in srgb,var(--blu) 18%,transparent);color:var(--blu);outline:1px solid var(--blu)}
+.st.no{background:transparent;color:#fff;outline:1px solid #fff}
+.src{font-size:13px;color:var(--mut);margin-top:10px}
+.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border-top:2px solid var(--ink)}
+.plan div{padding:14px 18px 6px 0}
+.plan b{display:block;color:var(--acc);font-weight:600;white-space:nowrap}
+.plan p{font-size:15px}
+@media(max-width:860px){.mtop{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.plan{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band met" id="metier"><div class="in">
+ <h2>Le métier que je vise : <span style="color:var(--acc)">ingénieur data</span></h2>
+ <p class="lead">Mon objectif est une alternance puis un premier poste dans la data et l'IA : data engineer en priorité, data analyst ou ingénieur IA selon les opportunités, idéalement chez un constructeur automobile ou un acteur de la mobilité.</p>
+ <div class="mtop">
+  <div><h3>Ce que fait un data engineer</h3><p>Il construit et entretient tout ce qui permet aux données d'arriver propres et disponibles : collecte (notamment par API), stockage, nettoyage automatisé, documentation des bases, mise en production et suivi des modèles de machine learning, et automatisation des tableaux de bord pour les équipes métier. Il traduit un besoin exprimé par le métier en spécifications techniques.</p></div>
+  <div><h3>Pourquoi ce métier me correspond</h3><p>J'aime les bases de données et comprendre comment une information circule d'un bout à l'autre. Mon projet de dépistage m'a montré qu'un modèle ne vaut que par la qualité des données qui l'alimentent, et c'est précisément le rôle du data engineer. L'automobile produit d'énormes volumes de données (capteurs, télémétrie, production) : un terrain qui rejoint ma passion.</p></div>
+ </div>
+ <h3 style="font-size:22px;margin-top:32px">Les compétences attendues, et où j'en suis</h3>
+ <div class="scroll"><table class="gap stack"><thead><tr><th>Compétence attendue</th><th>Mon niveau</th><th>Ce qui le prouve</th><th>Comment je progresse</th></tr></thead><tbody>
+  <tr><td>Bases de données SQL et NoSQL</td><td><span class="st ok">En bonne voie</span></td><td>Base conçue en autonomie à Vilnius puis exploitée par un site web ; application Coupe du Monde 2026 sous Oracle APEX ; MariaDB</td><td>Découvrir une base NoSQL (MongoDB) en projet personnel</td></tr>
+  <tr><td>Langages : Python, Java, C++, Scala</td><td><span class="st ok">En bonne voie</span></td><td>Python (projet ML), Java (application Android MotoGP), C++, C# (jeu Unity)</td><td>Approfondir Python pour la donnée (pandas, NumPy)</td></tr>
+  <tr><td>Préparation et mise à disposition des données (ETL)</td><td><span class="st mid">En cours</span></td><td>Contrôle qualité et standardisation dans le projet ML ; tableaux de bord sous Looker Studio et Spotfire ; données récupérées par API dans l'application MotoGP</td><td>Construire une chaîne ETL complète sur un jeu de données automobile</td></tr>
+  <tr><td>Déployer et suivre des modèles de machine learning</td><td><span class="st mid">En cours</span></td><td>Entraînement, comparaison et évaluation de modèles ; Docker et machines virtuelles</td><td>Mettre un modèle en service dans un conteneur Docker</td></tr>
+  <tr><td>Big data : Hadoop, Hive, Spark ; streaming : Kafka</td><td><span class="st no">À acquérir</span></td><td>Pas encore pratiqué</td><td>À découvrir en alternance</td></tr>
+  <tr><td>Données personnelles (RGPD) et cybersécurité</td><td><span class="st mid">En cours</span></td><td>Cours d'ethical hacking à Vilnius ; travail sur des données médicales sensibles</td><td>Approfondir le RGPD appliqué aux données</td></tr>
+  <tr><td>Systèmes Unix et Windows</td><td><span class="st ok">En bonne voie</span></td><td>Cours de virtualisation, Docker, Git</td><td>Pratique quotidienne de la ligne de commande</td></tr>
+  <tr><td>Travail en équipe, organisation, rigueur, respect des délais</td><td><span class="st ok">Acquis</span></td><td>Projets à deux ou trois, saison d'animation, stage de déménagement</td><td>Méthodes agiles en alternance</td></tr>
+  <tr><td>Curiosité et veille technologique</td><td><span class="st ok">Acquis</span></td><td>Projets choisis par intérêt (MotoGP, Coupe du Monde), deux Erasmus</td><td>Suivre l'actualité de la data dans l'automobile</td></tr>
+ </tbody></table></div>
+ <p class="src">Compétences attendues d'après la fiche métier Data Engineer de l'Apec : <a href="https://www.apec.fr/tous-nos-metiers/informatique/data-engineer.html">apec.fr</a>.</p>
+ <div class="plan">
+  <div><b>Automne 2026</b><p>Candidatures d'alternance en data et IA : Renault, Mobilize Financial Services, AXA, MGEN.</p></div>
+  <div><b>Hiver 2027</b><p>Mettre mes projets sur GitHub et compléter LinkedIn pour appuyer mes candidatures.</p></div>
+  <div><b>Févr. – juin 2027</b><p>Échange Erasmus à Málaga le temps d'un semestre.</p></div>
+  <div><b>Sept. 2027</b><p>Alternance en data engineering ou IA, idéalement dans l'automobile.</p></div>
+ </div>
+</div></section>
+
+<style>
+.eng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.card{border:1px solid var(--ln);border-radius:10px;padding:22px}
+.card h3{font-size:22px;margin-bottom:4px}
+.card .when{color:var(--acc);font-weight:600;font-size:15px;margin-bottom:10px;display:block}
+.card .att{font-size:14px;color:var(--mut);border-top:1px solid var(--ln);padding-top:10px;margin-top:12px}
+@media(max-width:760px){.eng{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="engagements"><div class="in">
+ <h2>Mes engagements bénévoles</h2>
+ <p class="lead">En dehors des cours, je m'engage pour des causes qui comptent pour moi : la vie de mon école, l'environnement et la solidarité. Les attestations sont disponibles sur demande.</p>
+ <div class="eng">
+  <div class="card"><h3>Ride &amp; Beach</h3><span class="when">Avril 2025</span><p>330 km à vélo jusqu'en Bretagne pour nettoyer des plages et sensibiliser des jeunes à la pollution du littoral.</p><p><b>Ce que j'y ai développé :</b> endurance, esprit d'équipe sur plusieurs jours, sens de l'effort collectif et engagement pour l'environnement.</p><div class="att">Attestation disponible sur demande</div></div>
+  <div class="card"><h3>BDE de l'ESAIP</h3><span class="when">2025</span><p>Membre actif du bureau des étudiants : j'ai participé à l'organisation des événements et à leur mise en place.</p><p><b>Ce que j'y ai développé :</b> organisation d'événements, travail en équipe, sens des responsabilités.</p><div class="att">Attestation disponible sur demande</div></div>
+  <div class="card"><h3>Don du sang à l'EFS</h3><span class="when">Depuis 2024</span><p>J'ai fait mon premier don à l'Établissement français du sang il y a deux ans, le deuxième l'an dernier, et le troisième est prévu en décembre 2026. Un geste simple et utile, qui me tient à cœur.</p><p><b>Ce que j'y ai développé :</b> sens de la solidarité et engagement dans la durée.</p><div class="att">Attestation disponible sur demande</div></div>
+  <div class="card"><h3>Collecte pour les Restos du Cœur</h3><span class="when">Au lycée Notre-Dame La Riche, pendant un mois</span><p>J'ai participé à un concours entre les classes du lycée : il fallait récolter le plus grand poids de nourriture possible pour les Restos du Cœur. J'ai donné des boîtes de conserve, des pâtes, du riz et des gâteaux secs, en choisissant uniquement des produits qui se conservent longtemps, pour laisser aux Restos du Cœur le temps de les redistribuer.</p><p>Ma classe a terminé <b>première</b>, avec plus de 50 kg de dons, et j'ai été le <b>troisième contributeur de ma classe</b>, avec 10,5 kg.</p><p><b>Ce que j'y ai développé :</b> solidarité, esprit d'équipe au service d'un objectif commun, et sens pratique pour que chaque don soit réellement utile.</p><div class="att">Attestation disponible sur demande</div></div>
+ </div>
+</div></section>
+
+<style>
+.cvwrap{background:var(--pan)}
+.cvimg{display:block;width:100%;max-width:900px;height:auto;margin:20px auto 0;border-radius:6px}
+</style>
+<section class="band cvwrap" id="cv"><div class="in">
+ <h2>Mon CV</h2>
+ <img class="cvimg" src="cv.png" width="1414" height="2000" alt="CV de Paul Florindo : élève ingénieur en 4e année à l'ESAIP, en recherche d'alternance en analyse de données, data engineering ou intelligence artificielle à partir de septembre 2027.">
+</div></section>
+
+<style>
+footer{background:var(--hero);color:#fff;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px}
+footer b{color:#fff;font-family:"Titillium Web",sans-serif;font-size:20px}
+</style>
+<footer class="band"><div class="in"><div><b>Paul Florindo</b><br>Élève ingénieur informatique, ESAIP Angers</div><div>Contact : pflorindo.ing2028@esaip.org<br>Carnet de compétences, étape 1 · mis à jour le 4 décembre 2026</div></div></footer>
+
+<script>
+{
+const ST=[
+ {d:'2023',t:'Bac général',lift:22},
+ {d:'Sept. 2023',t:'Entrée à l’ESAIP'},
+ {d:'Févr. 2024',t:'Tours Déménagements',lift:20},
+ {d:'Avr. 2025',t:'Ride & Beach',lift:18},
+ {d:'Print. 2026',t:'Erasmus Vilnius'},
+ {d:'Été 2026',t:'Animateur Tenerife'},
+ {d:'Oct. 2026',t:'Projet ML',lift:18},
+ {d:'2027',t:'Erasmus Málaga'},
+ {d:'Sept. 2027',t:'Alternance',lift:24}];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg=document.getElementById('track'),box=document.getElementById('trackbox');
+const draw=()=>{
+ const W=svg.clientWidth;if(!W)return;
+ const vert=W<720,n=ST.length;
+ const H=vert?n*58+30:300;
+ if(box.style.height!==H+'px')box.style.height=H+'px';
+ let pts,path,lab='';
+ if(vert){
+  const x=34;pts=ST.map((s,i)=>[x,26+i*58]);
+  path=`M${x},6 L${x},${H-10}`;
+  pts.forEach(([px,py],i)=>{const s=ST[i];lab+=`<text x="${px+26}" y="${py-3}" fill="#0202ac" font-size="13">${esc(s.d)}</text><text x="${px+26}" y="${py+15}" fill="#fff" font-size="15" font-weight="600">${esc(s.t)}</text>`;});
+ }else{
+  const p=60,mid=H/2,A=26;
+  const gl=.55,B=18,gaps=ST.slice(1).map((s,i)=>i===0||i===n-2?gl:1),step=(W-2*p)/gaps.reduce((a,b)=>a+b,0),base=x=>mid+A*Math.sin((x-p)/step*1.1);
+  const xs=[p];gaps.forEach(g=>xs.push(xs[xs.length-1]+g*step));
+  const fy=x=>{let j=0;while(j<n-2&&x>=xs[j+1])j++;const u=(x-xs[j])/(xs[j+1]-xs[j]);return base(x)+(j%2?-1:1)*B*Math.sin(Math.PI*u);};
+  pts=xs.map(x=>[x,base(x)]);
+  path='';
+  for(let i=0;i<=200;i++){const x=(p-30)+i/200*(W-2*p+60);path+=`${i?' L':'M'}${x.toFixed(1)},${fy(x).toFixed(1)}`;}
+  pts.forEach(([px,py],i)=>{const s=ST[i],up=i%2===0,lf=s.lift||0,y0=up?py-46-lf:py+38+lf;lab+=`<line x1="${px}" y1="${up?py-12:py+12}" x2="${px}" y2="${up?py-24-lf:py+22+lf}" stroke="#5a6068" stroke-width="1"/><text x="${px}" y="${y0}" text-anchor="middle" fill="#0202ac" font-size="13">${esc(s.d)}</text><text x="${px}" y="${y0+17}" text-anchor="middle" fill="#fff" font-size="14" font-weight="600">${esc(s.t)}</text>`;});
+ }
+ const dots=pts.map(([x,y],i)=>i===n-1?`<circle cx="${x}" cy="${y}" r="11" fill="#09f7ff" stroke="#fff" stroke-width="3"/>`:`<circle cx="${x}" cy="${y}" r="8" fill="#181a1d" stroke="#fff" stroke-width="3"/>`).join('');
+ svg.innerHTML=`<path class="road" d="${path}" fill="none" stroke="#454a52" stroke-width="16" stroke-linecap="round"/><path d="${path}" fill="none" stroke="#c9d1d8" stroke-width="1.5" stroke-dasharray="8 10" opacity=".6"/>${dots}${lab}`;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+
+const MD=[
+ {m:'Baseline',v:0,note:'rate tous les cancers'},
+ {m:'Arbre (profondeur 3)',v:.859},
+ {m:'k plus proches voisins',v:.918},
+ {m:'Forêt aléatoire',v:.941},
+ {m:'Gradient boosting',v:.947},
+ {m:'Régression log., seuil 0,5',v:.953},
+ {m:'Régression log., seuil 0,2',v:.982,win:1}];
+const lo=.85,hi=1,pc=v=>((v-lo)/(hi-lo)*100).toFixed(1);
+const fr=v=>v.toFixed(3).replace('.',',');
+document.getElementById('dots').innerHTML=MD.map(r=>`<div class="drow${r.win?' win':''}"><span>${esc(r.m)}</span><div class="dtrack"><span class="goal" style="left:${pc(.97)}%"></span>${r.v>=lo?`<i style="left:${pc(r.v)}%"></i>`:''}</div><span class="dval">${r.v?fr(r.v):'0'}</span></div>`).join('')+`<p class="src">La ligne pointillée marque l'objectif de 0,97. La baseline, qui prédit toujours « bénigne », a un rappel de 0 : elle rate tous les cancers.</p>`;
+
+const L=['','Mobilisée','Développée','Acquise'];
+const lv=n=>n?`<span class="lv l${n}" title="${L[n]}">${[1,2,3].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')} <em style="font-style:normal">${L[n]}</em></span>`:'';
+const MX=[
+ ['Compétences techniques'],
+ ['Machine learning avec Python et scikit-learn',2,0,0,1],
+ ['Évaluer un modèle : validation croisée, rappel, AUC, seuil',2,0,0,1],
+ ['Préparer des données : qualité, standardisation, pipeline',2,0,0,1],
+ ['Bases de données et SQL',0,0,0,2],
+ ['Développer une application (Java/Android, C#, JavaScript)',0,0,0,2],
+ ['Tenir un inventaire fiable et tracé',0,0,2,0],
+ ['Compétences méthodologiques'],
+ ['Travailler en équipe sur un projet',2,2,1,2],
+ ['Justifier un choix par des chiffres',2,0,0,1],
+ ['Organiser son travail et tenir un planning',1,2,2,1],
+ ['Rigueur et souci du détail',2,1,2,1],
+ ['Rédiger et restituer un travail',2,1,1,1],
+ ['Compétences comportementales'],
+ ['Adaptabilité',1,3,2,2],
+ ['Communication orale, aisance devant un groupe',0,3,1,1],
+ ['Langues étrangères (anglais, espagnol)',0,2,0,2],
+ ['Sens des responsabilités, gestion du stress',1,2,2,0]];
+document.querySelector('#mx tbody').innerHTML=MX.map(r=>r.length===1?`<tr class="grp"><td colspan="5">${esc(r[0])}</td></tr>`:`<tr><td>${esc(r[0])}</td>${r.slice(1).map(n=>`<td>${lv(n)}</td>`).join('')}</tr>`).join('');
+
+const nav=document.querySelector('nav');const nh=()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');nh();const ron=new ResizeObserver(nh);ron.observe(nav);
+const lab=()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').rows[0].cells[i];c.dataset.l=h?h.textContent:'';}};
+lab();
+}
+</script>
+<style>
+@media(max-width:600px){
+.mx,.gap{font-size:14px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}
+.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}
+.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;flex:none;max-width:45%}
+.stack td:empty{display:none}
+.stack tr.grp td{display:block}
+.stack tr.grp td::before{content:none}
+.gap td{display:block}
+.gap td::before{display:block;max-width:none;margin-bottom:2px}
+}
+</style>
+</body>
+</html>
